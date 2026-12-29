@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --color-forest: var(--forest);
+  --color-forest-foreground: var(--forest-foreground);
+  --color-forest-muted: var(--forest-muted);
+  --color-lime: var(--lime);
+  --color-sky: var(--sky);
+  --color-gain: var(--gain);
+  --color-loss: var(--loss);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --shadow-soft: 0 1px 2px rgb(5 46 34 / 0.04), 0 8px 24px -8px rgb(5 46 34 / 0.12);
+  --animate-ticker: ticker 45s linear infinite;
+
+  @keyframes ticker {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+  --forest: #052e22;
+  --forest-foreground: #ffffff;
+  --forest-muted: #a9c7bb;
+  --lime: #a3e635;
+  --sky: #0ea5e9;
+  --gain: #a3e635;
+  --loss: #dc2626;
+  --background: #f4fbf7;
+  --foreground: #052e22;
+  --card: #ffffff;
+  --card-foreground: #052e22;
+  --popover: #ffffff;
+  --popover-foreground: #052e22;
+  --primary: #00a651;
+  --primary-foreground: #ffffff;
+  --secondary: #e6f4ec;
+  --secondary-foreground: #052e22;
+  --muted: #e6f4ec;
+  --muted-foreground: #4a6359;
+  --accent: #e6f4ec;
+  --accent-foreground: #052e22;
+  --destructive: #dc2626;
+  --border: #d6e8de;
+  --input: #d6e8de;
+  --ring: #00a651;
+  --radius: 0.875rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation-duration: 160s;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
