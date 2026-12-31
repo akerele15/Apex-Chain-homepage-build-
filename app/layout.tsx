@@ -1,5 +1,6 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { Analytics } from '@vercel/analytics/next'
+import { SupportChat } from '@/components/support-chat'
 import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
 import './globals.css'
 
@@ -35,6 +36,7 @@ export default function RootLayout({
     <html lang="en" className={`bg-background ${plexSans.variable} ${plexMono.variable}`}>
       <body className="font-sans antialiased">
         {children}
+        <SupportChat />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
