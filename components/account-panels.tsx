@@ -1,3 +1,4 @@
+import { VerifyButton } from "@/components/verify-button";
 import { LogOut, ShieldCheck } from 'lucide-react'
 import { signOut } from '@/app/auth/actions'
 import { cn } from '@/lib/utils'
@@ -62,15 +63,7 @@ export function KycPanel({ status }: { status: KycStatus }) {
       <p className="text-sm leading-relaxed text-muted-foreground">
         Verification will be handled by a licensed identity provider. We do not collect ID documents on this site.
       </p>
-      <button
-        type="button"
-        disabled
-        aria-describedby="kyc-note"
-        className="flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        <ShieldCheck className="size-4" aria-hidden="true" />
-        Start verification
-      </button>
+      <VerifyButton />
       <p id="kyc-note" className="text-sm text-muted-foreground">
         Identity verification coming soon
       </p>
